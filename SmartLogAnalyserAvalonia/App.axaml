@@ -1,0 +1,19 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SmartLogAnalyserAvalonia.App"
+             RequestedThemeVariant="Default">
+             
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="Themes/ModernTheme.axaml"/>
+        <!-- Dark theme will be loaded conditionally -->
+    </Application.Styles>
+    
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="Resources/Icons.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

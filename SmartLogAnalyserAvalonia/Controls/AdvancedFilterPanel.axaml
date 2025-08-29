@@ -1,0 +1,213 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="using:SmartLogAnalyserAvalonia.Converters"
+             x:Class="SmartLogAnalyserAvalonia.Controls.AdvancedFilterPanel">
+  
+  <Border Classes="card" Margin="0,8">
+    <StackPanel Spacing="16">
+      
+      <!-- Header -->
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="🔍" FontSize="16" VerticalAlignment="Center"/>
+          <TextBlock Text="Advanced Filters" Classes="heading" VerticalAlignment="Center"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+          <Button Content="Clear All" Classes="secondary" 
+                  Command="{Binding ClearFiltersCommand}" FontSize="12" Padding="8,4"/>
+          <Button Content="{Binding IsExpanded, Converter={StaticResource BoolToExpandTextConverter}}"
+                  Classes="secondary" Command="{Binding ToggleExpandCommand}" 
+                  FontSize="12" Padding="8,4"/>
+        </StackPanel>
+      </Grid>
+      
+      <!-- Collapsible Filter Options -->
+      <StackPanel IsVisible="{Binding IsExpanded}" Spacing="16">
+        
+        <!-- Time Range Filters -->
+        <Border Classes="filter-section">
+          <StackPanel Spacing="12">
+            <TextBlock Text="📅 Time Range" Classes="filter-heading"/>
+            
+            <Grid ColumnDefinitions="Auto,*,Auto,*" ColumnSpacing="12">
+              <TextBlock Grid.Column="0" Text="From:" VerticalAlignment="Center"/>
+              <DatePicker Grid.Column="1" SelectedDate="{Binding StartDate}" 
+                         HorizontalAlignment="Stretch"/>
+              <TextBlock Grid.Column="2" Text="To:" VerticalAlignment="Center"/>
+              <DatePicker Grid.Column="3" SelectedDate="{Binding EndDate}" 
+                         HorizontalAlignment="Stretch"/>
+            </Grid>
+            
+            <!-- Quick Time Range Buttons -->
+            <WrapPanel>
+              <Button Content="Last Hour" Classes="filter-quick" Margin="2" 
+                      Command="{Binding SetTimeRangeCommand}" CommandParameter="1h"/>
+              <Button Content="Last 6h" Classes="filter-quick" Margin="2" 
+                      Command="{Binding SetTimeRangeCommand}" CommandParameter="6h"/>
+              <Button Content="Last Day" Classes="filter-quick" Margin="2" 
+                      Command="{Binding SetTimeRangeCommand}" CommandParameter="1d"/>
+              <Button Content="Last Week" Classes="filter-quick" Margin="2" 
+                      Command="{Binding SetTimeRangeCommand}" CommandParameter="7d"/>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+        
+        <!-- Status Code Filters -->
+        <Border Classes="filter-section">
+          <StackPanel Spacing="12">
+            <TextBlock Text="🏷️ Status Codes" Classes="filter-heading"/>
+            
+            <WrapPanel>
+              <CheckBox Content="2xx Success" IsChecked="{Binding Include2xx}" Margin="4"/>
+              <CheckBox Content="3xx Redirect" IsChecked="{Binding Include3xx}" Margin="4"/>
+              <CheckBox Content="4xx Client Error" IsChecked="{Binding Include4xx}" Margin="4"/>
+              <CheckBox Content="5xx Server Error" IsChecked="{Binding Include5xx}" Margin="4"/>
+            </WrapPanel>
+            
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+              <TextBlock Grid.Column="0" Text="Specific:" VerticalAlignment="Center"/>
+              <TextBox Grid.Column="1" Text="{Binding CustomStatusCodes}" 
+                       Watermark="e.g., 200,404,500" />
+            </Grid>
+          </StackPanel>
+        </Border>
+        
+        <!-- HTTP Method Filters -->
+        <Border Classes="filter-section">
+          <StackPanel Spacing="12">
+            <TextBlock Text="⚡ HTTP Methods" Classes="filter-heading"/>
+            
+            <WrapPanel>
+              <CheckBox Content="GET" IsChecked="{Binding IncludeGET}" Margin="4"/>
+              <CheckBox Content="POST" IsChecked="{Binding IncludePOST}" Margin="4"/>
+              <CheckBox Content="PUT" IsChecked="{Binding IncludePUT}" Margin="4"/>
+              <CheckBox Content="DELETE" IsChecked="{Binding IncludeDELETE}" Margin="4"/>
+              <CheckBox Content="HEAD" IsChecked="{Binding IncludeHEAD}" Margin="4"/>
+              <CheckBox Content="OPTIONS" IsChecked="{Binding IncludeOPTIONS}" Margin="4"/>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+        
+        <!-- IP Address Filters -->
+        <Border Classes="filter-section">
+          <StackPanel Spacing="12">
+            <TextBlock Text="🌐 IP Address" Classes="filter-heading"/>
+            
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+              <TextBlock Grid.Column="0" Text="Include:" VerticalAlignment="Center"/>
+              <TextBox Grid.Column="1" Text="{Binding IncludeIPs}" 
+                       Watermark="e.g., 192.168.1.1, 10.0.0.0/24"/>
+              <Button Grid.Column="2" Content="📋" ToolTip.Tip="Paste from clipboard" 
+                      Classes="secondary" Padding="6"/>
+            </Grid>
+            
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+              <TextBlock Grid.Column="0" Text="Exclude:" VerticalAlignment="Center"/>
+              <TextBox Grid.Column="1" Text="{Binding ExcludeIPs}" 
+                       Watermark="e.g., 127.0.0.1, bot IPs"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+        
+        <!-- URL Pattern Filters -->
+        <Border Classes="filter-section">
+          <StackPanel Spacing="12">
+            <TextBlock Text="🔗 URL Patterns" Classes="filter-heading"/>
+            
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+              <TextBlock Grid.Column="0" Text="Contains:" VerticalAlignment="Center"/>
+              <TextBox Grid.Column="1" Text="{Binding URLContains}" 
+                       Watermark="e.g., /api/, .php, admin"/>
+            </Grid>
+            
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+              <TextBlock Grid.Column="0" Text="Regex:" VerticalAlignment="Center"/>
+              <TextBox Grid.Column="1" Text="{Binding URLRegex}" 
+                       Watermark="e.g., ^/api/v[0-9]+/.*"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+        
+        <!-- Size Filters -->
+        <Border Classes="filter-section">
+          <StackPanel Spacing="12">
+            <TextBlock Text="📏 Response Size" Classes="filter-heading"/>
+            
+            <Grid ColumnDefinitions="Auto,*,Auto,*" ColumnSpacing="12">
+              <TextBlock Grid.Column="0" Text="Min:" VerticalAlignment="Center"/>
+              <NumericUpDown Grid.Column="1" Value="{Binding MinSize}" 
+                            Minimum="0" Maximum="999999999" 
+                            FormatString="N0" HorizontalAlignment="Stretch"/>
+              <TextBlock Grid.Column="2" Text="Max:" VerticalAlignment="Center"/>
+              <NumericUpDown Grid.Column="3" Value="{Binding MaxSize}" 
+                            Minimum="0" Maximum="999999999" 
+                            FormatString="N0" HorizontalAlignment="Stretch"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+        
+        <!-- User Agent Filters -->
+        <Border Classes="filter-section">
+          <StackPanel Spacing="12">
+            <TextBlock Text="🤖 User Agent" Classes="filter-heading"/>
+            
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+              <TextBlock Grid.Column="0" Text="Contains:" VerticalAlignment="Center"/>
+              <TextBox Grid.Column="1" Text="{Binding UserAgentContains}" 
+                       Watermark="e.g., Chrome, bot, spider"/>
+            </Grid>
+            
+            <WrapPanel>
+              <CheckBox Content="Exclude Bots" IsChecked="{Binding ExcludeBots}" Margin="4"/>
+              <CheckBox Content="Mobile Only" IsChecked="{Binding MobileOnly}" Margin="4"/>
+              <CheckBox Content="Desktop Only" IsChecked="{Binding DesktopOnly}" Margin="4"/>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+        
+      </StackPanel>
+      
+      <!-- Active Filters Summary -->
+      <Border Classes="active-filters" IsVisible="{Binding HasActiveFilters}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="🏷️ Active Filters:" Classes="caption"/>
+          <ItemsControl ItemsSource="{Binding ActiveFilters}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Classes="filter-tag" Margin="2">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding}" Classes="caption" 
+                               VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <Button Grid.Column="1" Content="×" Classes="filter-remove" 
+                            FontSize="12" Padding="4,2"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      
+      <!-- Apply Filters Button -->
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBlock Text="💡" FontSize="12"/>
+          <TextBlock Text="{Binding FilterSummary}" Classes="caption" VerticalAlignment="Center"/>
+        </StackPanel>
+        
+        <Button Grid.Column="1" Content="Save Preset" Classes="secondary" 
+                Command="{Binding SavePresetCommand}"/>
+        <Button Grid.Column="2" Content="Apply Filters" Classes="primary" 
+                Command="{Binding ApplyFiltersCommand}"/>
+      </Grid>
+      
+    </StackPanel>
+  </Border>
+  
+</UserControl>

@@ -1,0 +1,118 @@
+# .NET
+bin/
+obj/
+out/
+*.user
+*.suo
+*.cache
+*.docstates
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio
+.vs/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vcxproj.filters
+*.vcxproj.user
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# MSTest
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NUnit
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# Coverlet
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# Azure
+*.azurePubxml
+*.pubxml
+*.publishsettings
+
+# Backup files
+*.bak
+*.tmp
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Avalonia specific
+*.avalonia-preview/
+
+# Local configuration
+appsettings.local.json
+*.local.json
+
+# Application data
+*.db
+*.sqlite
+*.sqlite3
+logs/
+temp/
+cache/
+
+# Exported files (for testing)
+exports/
+reports/
+*.json
+*.csv
+*.html
+*.pdf
+*.xlsx
+*.md
+!README.md
+!CONTRIBUTING.md
+
+# IDE settings that should not be shared
+.vscode/settings.json
+.idea/workspace.xml
+.idea/tasks.xml

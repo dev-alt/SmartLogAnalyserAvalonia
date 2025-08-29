@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SmartLogAnalyserAvalonia.Controls.DonutChart">
+  
+  <Border Background="Transparent" Width="200" Height="200">
+    <Canvas Name="ChartCanvas" Width="200" Height="200" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <!-- Chart will be drawn programmatically -->
+    </Canvas>
+  </Border>
+  
+</UserControl>

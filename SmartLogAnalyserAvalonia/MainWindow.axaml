@@ -1,0 +1,742 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SmartLogAnalyserAvalonia.Controls"
+        x:Class="SmartLogAnalyserAvalonia.MainWindow"
+        Title="Smart Log Analyser Dashboard"
+        Width="1200" Height="800"
+        MinWidth="1000" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}"
+        SystemDecorations="BorderOnly"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="32">
+    
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        
+        <!-- Custom Title Bar -->
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" Height="32" IsHitTestVisible="False">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <TextBlock Grid.Column="0" Text="📊" FontSize="16" 
+                           VerticalAlignment="Center" Margin="12,0,8,0"/>
+                <TextBlock Grid.Column="1" Text="Smart Log Analyser Dashboard" 
+                           Classes="heading" VerticalAlignment="Center" FontSize="14"/>
+            </Grid>
+        </Border>
+        
+        <!-- Modern Menu Bar -->
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceBrush}" 
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Menu Background="Transparent" Padding="8,6">
+            <MenuItem Header="📂 _File">
+                <MenuItem Header="_Open Log Files..." Command="{Binding SelectLogFileCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📂"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="_Export Results">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📤"/>
+                    </MenuItem.Icon>
+                    <MenuItem Header="Export as _JSON..." Command="{Binding ExportJsonCommand}">
+                        <MenuItem.Icon>
+                            <TextBlock Text="📄"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Export as _CSV..." Command="{Binding ExportCsvCommand}">
+                        <MenuItem.Icon>
+                            <TextBlock Text="📊"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Export as _HTML..." Command="{Binding ExportHtmlCommand}">
+                        <MenuItem.Icon>
+                            <TextBlock Text="🌐"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="E_xit">
+                    <MenuItem.Icon>
+                        <TextBlock Text="🚪"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            
+            <MenuItem Header="_Analysis">
+                <MenuItem.Icon>
+                    <TextBlock Text="🔧"/>
+                </MenuItem.Icon>
+                <MenuItem Header="_Quick Analysis" Command="{Binding AnalyzeLogCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="⚡"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Run Preset...">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📋"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="_Security Analysis">
+                    <MenuItem.Icon>
+                        <TextBlock Text="🛡️"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Performance Analysis">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📈"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            
+            <MenuItem Header="🔍 _Query">
+                <MenuItem Header="_Execute Query..." Command="{Binding ExecuteQueryCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="🔍"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Query Templates">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📝"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            
+            <MenuItem Header="🎨 _View">
+                <MenuItem Header="{Binding ThemeText}" Command="{Binding ToggleThemeCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="{Binding ThemeIcon}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            
+            <MenuItem Header="❓ _Help">
+                <MenuItem Header="_About Smart Log Analyzer">
+                    <MenuItem.Icon>
+                        <TextBlock Text="ℹ️"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            </Menu>
+        </Border>
+        
+        <!-- Main Content Area -->
+        <TabControl Grid.Row="2" Background="{DynamicResource BackgroundBrush}" 
+                    Margin="0" Padding="16,16,16,0">
+            
+            <!-- Dashboard Tab -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="📊" VerticalAlignment="Center"/>
+                        <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <StackPanel Spacing="15" Margin="10">
+                        
+                        <!-- Connection and File Selection -->
+                        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="15">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="File Selection" FontWeight="Bold" FontSize="16"/>
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                    <TextBlock Grid.Column="0" Text="Log File:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <TextBox Grid.Column="1" Text="{Binding SelectedLogFile}" 
+                                             Watermark="Select log file path..." Margin="0,0,10,0"/>
+                                    <Button Grid.Column="2" Content="Browse..." 
+                                            Command="{Binding SelectLogFileCommand}" Margin="0,0,10,0"/>
+                                    <Button Grid.Column="3" Content="Analyze" 
+                                            Command="{Binding AnalyzeLogCommand}"
+                                            IsEnabled="{Binding CanAnalyze}"
+                                            Background="DodgerBlue" Foreground="White"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Modern Quick Actions -->
+                        <Border Classes="card">
+                            <StackPanel Spacing="16">
+                                <TextBlock Text="⚡ Quick Actions" Classes="heading"/>
+                                <WrapPanel>
+                                    <Button Content="🔒 Security Analysis" Classes="primary" Margin="6"
+                                            Command="{Binding SecurityAnalysisCommand}"/>
+                                    <Button Content="📈 Performance Analysis" Classes="primary" Margin="6"
+                                            Command="{Binding PerformanceAnalysisCommand}"/>
+                                    <Button Content="📊 Generate Report" Classes="success" Margin="6"
+                                            Command="{Binding GenerateReportCommand}"/>
+                                    <Button Content="📤 Export Results" Classes="success" Margin="6"
+                                            Command="{Binding ShowExportDialogCommand}"/>
+                                    <Button Content="🔍 Query Logs" Classes="secondary" Margin="6" Command="{Binding ExecuteQueryCommand}"/>
+                                    <Button Content="📋 Run Preset" Classes="secondary" Margin="6" Command="{Binding RunPresetCommand}"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Modern Analysis Results Dashboard -->
+                        <Border Classes="card" Margin="0,10">
+                            <StackPanel Spacing="24">
+                                <TextBlock Text="📊 Analysis Results Dashboard" Classes="title"/>
+                                
+                                <!-- Modern Metric Cards -->
+                                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+                                    <!-- Success Metric Card -->
+                                    <Border Grid.Column="0" Classes="metric-card">
+                                        <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                            <TextBlock Text="✅" FontSize="24" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="Success (2xx)" Classes="caption" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding SuccessCount}" Classes="metric-number success"/>
+                                            <TextBlock Text="{Binding SuccessPercentage}" Classes="caption" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    
+                                    <!-- Redirects Metric Card -->
+                                    <Border Grid.Column="1" Classes="metric-card">
+                                        <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                            <TextBlock Text="🔄" FontSize="24" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="Redirects (3xx)" Classes="caption" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding RedirectCount}" Classes="metric-number warning"/>
+                                            <TextBlock Text="{Binding RedirectPercentage}" Classes="caption" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    
+                                    <!-- Client Errors Metric Card -->
+                                    <Border Grid.Column="2" Classes="metric-card">
+                                        <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                            <TextBlock Text="❌" FontSize="24" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="Client Errors (4xx)" Classes="caption" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding ClientErrorCount}" Classes="metric-number error"/>
+                                            <TextBlock Text="{Binding ClientErrorPercentage}" Classes="caption" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    
+                                    <!-- Server Errors Metric Card -->
+                                    <Border Grid.Column="3" Classes="metric-card">
+                                        <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                            <TextBlock Text="🔥" FontSize="24" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="Server Errors (5xx)" Classes="caption" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding ServerErrorCount}" Classes="metric-number error"/>
+                                            <TextBlock Text="{Binding ServerErrorPercentage}" Classes="caption" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                
+                                <!-- Visual Chart Section -->
+                                <Border Classes="card">
+                                    <Grid ColumnDefinitions="*,Auto,*">
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="📈 Status Distribution" Classes="heading" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                                            <controls:DonutChart Segments="{Binding StatusChartData}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                        
+                                        <Border Grid.Column="1" Width="1" Background="{DynamicResource DividerBrush}" Margin="20,10"/>
+                                        
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="12">
+                                            <TextBlock Text="📊 Key Insights" Classes="heading"/>
+                                            <StackPanel Spacing="8">
+                                                <Border Background="{DynamicResource SuccessBrush}" CornerRadius="4" Padding="8,4">
+                                                    <TextBlock Text="{Binding SuccessPercentage}" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                </Border>
+                                                <TextBlock Text="Success Rate" Classes="caption" HorizontalAlignment="Center"/>
+                                                
+                                                <Border Background="{DynamicResource ErrorBrush}" CornerRadius="4" Padding="8,4" Margin="0,8,0,0">
+                                                    <TextBlock Text="{Binding ErrorRate}" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                </Border>
+                                                <TextBlock Text="Error Rate" Classes="caption" HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                
+                                <!-- Summary Statistics -->
+                                <Border BorderBrush="#EEE" BorderThickness="1" CornerRadius="3" Padding="10" Background="#F9F9F9">
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="📋 Summary Statistics" FontWeight="Bold" FontSize="14"/>
+                                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="20">
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="Total Requests" FontSize="12" Foreground="Gray"/>
+                                                <TextBlock FontSize="16" FontWeight="Bold">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="CurrentAnalysis.Results.TotalRequests" StringFormat="{}{0:N0}"/>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="Success Rate" FontSize="12" Foreground="Gray"/>
+                                                <TextBlock Text="{Binding SuccessPercentage}" FontSize="16" FontWeight="Bold" Foreground="Green"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="Analysis Time" FontSize="12" Foreground="Gray"/>
+                                                <TextBlock FontSize="16" FontWeight="Bold">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="CurrentAnalysis.Results.Summary.TimeRange.End" StringFormat="{}{0:HH:mm:ss}"/>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                
+                                <!-- Modern Status Indicator -->
+                                <Border Classes="card" Background="{DynamicResource AccentBrush}" Margin="0,8">
+                                    <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="16,12">
+                                        <TextBlock Text="💡" FontSize="18" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding StatusText}" Classes="body" FontWeight="SemiBold" 
+                                                   Foreground="White" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Analysis Tab -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="🔍" VerticalAlignment="Center"/>
+                        <TextBlock Text="Analysis" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid RowDefinitions="Auto,*" Margin="10" RowSpacing="15">
+                    
+                    <!-- Analysis Options -->
+                    <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="15">
+                        <StackPanel Spacing="15">
+                            <TextBlock Text="Analysis Configuration" FontWeight="Bold" FontSize="16"/>
+                            
+                            <!-- File Selection and Analysis Trigger -->
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="Log File Selection" FontWeight="SemiBold"/>
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                    <TextBlock Grid.Column="0" Text="File:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <TextBox Grid.Column="1" Text="{Binding SelectedLogFile}" 
+                                             Watermark="Select log file to analyze..." Margin="0,0,10,0"/>
+                                    <Button Grid.Column="2" Content="Browse..." 
+                                            Command="{Binding SelectLogFileCommand}" Margin="0,0,10,0"/>
+                                    <Button Grid.Column="3" Content="🔍 Analyze Now" 
+                                            Command="{Binding AnalyzeLogCommand}"
+                                            IsEnabled="{Binding CanAnalyze}"
+                                            Background="DodgerBlue" Foreground="White"
+                                            Padding="15,5"/>
+                                </Grid>
+                            </StackPanel>
+                            
+                            <!-- Time Range Filtering -->
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="Time Range Filtering" FontWeight="SemiBold"/>
+                                
+                                <!-- Preset Time Ranges -->
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="Quick Select:" VerticalAlignment="Center"/>
+                                    <ComboBox SelectedItem="{Binding SelectedTimeRange}" Width="150">
+                                        <ComboBox.Items>
+                                            <ComboBoxItem Content="No Filter"/>
+                                            <ComboBoxItem Content="Last Hour"/>
+                                            <ComboBoxItem Content="Last 6 Hours"/>
+                                            <ComboBoxItem Content="Last Day"/>
+                                            <ComboBoxItem Content="Last Week"/>
+                                            <ComboBoxItem Content="Last Month"/>
+                                            <ComboBoxItem Content="Custom Range"/>
+                                        </ComboBox.Items>
+                                    </ComboBox>
+                                    <Button Content="Apply" Command="{Binding ApplyTimeRangeCommand}" 
+                                            Background="Green" Foreground="White" Padding="10,2"/>
+                                </StackPanel>
+                                
+                                <!-- Custom Date Range -->
+                                <StackPanel Spacing="8" IsVisible="{Binding IsCustomTimeRange}">
+                                    <TextBlock Text="Custom Date Range:" FontStyle="Italic"/>
+                                    <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                                        <TextBlock Grid.Column="0" Text="From:" VerticalAlignment="Center"/>
+                                        <DatePicker Grid.Column="1" SelectedDate="{Binding SinceDate}" Width="140"/>
+                                        <TextBlock Grid.Column="2" Text="To:" VerticalAlignment="Center"/>
+                                        <DatePicker Grid.Column="3" SelectedDate="{Binding UntilDate}" Width="140"/>
+                                        <Button Grid.Column="4" Content="Clear" 
+                                                Command="{Binding ClearTimeRangeCommand}"
+                                                Background="Orange" Foreground="White"/>
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                            
+                            <!-- Analysis Type Options -->
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Analysis Types" FontWeight="SemiBold"/>
+                                <WrapPanel Orientation="Horizontal">
+                                    <CheckBox Content="Security Analysis" IsChecked="{Binding EnableSecurityAnalysis}" Margin="0,0,15,0"/>
+                                    <CheckBox Content="Performance Analysis" IsChecked="{Binding EnablePerformanceAnalysis}" Margin="0,0,15,0"/>
+                                    <CheckBox Content="Trend Analysis" IsChecked="{Binding EnableTrendAnalysis}" Margin="0,0,15,0"/>
+                                    <CheckBox Content="Generate HTML Report" IsChecked="{Binding GenerateHtmlReport}" Margin="0,0,15,0"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            
+                            <!-- Modern Analysis Status -->
+                            <Border Classes="loading-card" IsVisible="{Binding IsAnalyzing}">
+                                <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+                                    <controls:LoadingSpinner Width="24" Height="24"/>
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="{Binding AnalysisStatus}" Classes="body" FontWeight="SemiBold"/>
+                                        <ProgressBar Classes="modern" Width="250" 
+                                                     IsIndeterminate="{Binding IsIndeterminateProgress}"
+                                                     Value="{Binding AnalysisProgress}"
+                                                     Maximum="100"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            
+                            <!-- Debug Info -->
+                            <Border BorderBrush="#FFA500" BorderThickness="1" CornerRadius="3" Padding="8" 
+                                    Background="#FFF8DC" Margin="0,10,0,0">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="🔍 Debug Info:" FontWeight="Bold" FontSize="12"/>
+                                    <TextBlock Text="{Binding AnalyzeButtonStatus}" FontSize="10" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding ConnectionStatus}" FontSize="10"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <TextBlock Text="Can Analyze:" FontSize="10"/>
+                                        <TextBlock Text="{Binding CanAnalyze}" FontSize="10" FontWeight="Bold"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Analysis Results Detail -->
+                    <TabControl Grid.Row="1">
+                        <TabItem Header="📊 Summary">
+                            <ScrollViewer Margin="10">
+                                <StackPanel Spacing="15">
+                                    <!-- Basic Stats -->
+                                    <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="15">
+                                        <StackPanel Spacing="10">
+                                            <TextBlock Text="Request Analysis" FontWeight="Bold" FontSize="16"/>
+                                            <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto,Auto">
+                                                <!-- Headers -->
+                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Success (2xx)" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                <TextBlock Grid.Row="0" Grid.Column="1" Text="Redirects (3xx)" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Client Errors (4xx)" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                <TextBlock Grid.Row="0" Grid.Column="3" Text="Server Errors (5xx)" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                
+                                                <!-- Values -->
+                                                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding SuccessCount}" FontSize="28" Foreground="Green" HorizontalAlignment="Center"/>
+                                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding RedirectCount}" FontSize="28" Foreground="Orange" HorizontalAlignment="Center"/>
+                                                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding ClientErrorCount}" FontSize="28" Foreground="Red" HorizontalAlignment="Center"/>
+                                                <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding ServerErrorCount}" FontSize="28" Foreground="DarkRed" HorizontalAlignment="Center"/>
+                                                
+                                                <!-- Percentages -->
+                                                <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding SuccessPercentage}" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RedirectPercentage}" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                                                <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding ClientErrorPercentage}" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                                                <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding ServerErrorPercentage}" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                    
+                                    <!-- Summary Results -->
+                                    <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="15">
+                                        <TextBlock Text="{Binding SummaryResults}" TextWrapping="Wrap" FontFamily="Consolas" Background="#F8F8F8" Padding="10"/>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+                        <TabItem Header="🔒 Security">
+                            <ScrollViewer Margin="10">
+                                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="15">
+                                    <TextBlock Text="{Binding SecurityResults}" TextWrapping="Wrap" FontFamily="Consolas" Background="#F8F8F8" Padding="10"/>
+                                </Border>
+                            </ScrollViewer>
+                        </TabItem>
+                        <TabItem Header="📈 Performance">
+                            <ScrollViewer Margin="10">
+                                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="15">
+                                    <TextBlock Text="{Binding PerformanceResults}" TextWrapping="Wrap" FontFamily="Consolas" Background="#F8F8F8" Padding="10"/>
+                                </Border>
+                            </ScrollViewer>
+                        </TabItem>
+                        <TabItem Header="📄 Report">
+                            <ScrollViewer Margin="10">
+                                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="15">
+                                    <TextBlock Text="{Binding GeneratedReport}" TextWrapping="Wrap" FontFamily="Consolas" Background="#F8F8F8" Padding="10"/>
+                                </Border>
+                            </ScrollViewer>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </TabItem>
+
+            <!-- Query Tab -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="🔍" VerticalAlignment="Center"/>
+                        <TextBlock Text="Query" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid RowDefinitions="Auto,Auto,*" Margin="10" RowSpacing="15">
+                    
+                    <!-- Query Input -->
+                    <StackPanel Grid.Row="0" Spacing="10">
+                        <TextBlock Text="SLAQ Query" FontWeight="Bold" FontSize="16"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0" Text="{Binding QueryString}" 
+                                     Watermark="Enter SLAQ query (e.g., SELECT * FROM logs WHERE status >= 400)"
+                                     Margin="0,0,10,0"/>
+                            <Button Grid.Column="1" Content="Execute" 
+                                    Command="{Binding ExecuteQueryCommand}"
+                                    IsEnabled="{Binding CanExecuteQuery}"
+                                    Background="Green" Foreground="White"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Query Templates -->
+                    <StackPanel Grid.Row="1" Spacing="10">
+                        <TextBlock Text="Quick Queries (from Go App)" FontWeight="Bold"/>
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding QueryTemplates}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding Name}" 
+                                                Margin="3" 
+                                                Padding="8,4"
+                                                Command="{Binding $parent[UserControl].DataContext.UseTemplateCommand}"
+                                                CommandParameter="{Binding}"
+                                                Background="LightBlue"
+                                                ToolTip.Tip="{Binding Query}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+
+                    <!-- Query Results -->
+                    <Border Grid.Row="2" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5">
+                        <ScrollViewer>
+                            <TextBox Text="{Binding QueryResults}" 
+                                     IsReadOnly="True" 
+                                     Background="Black" 
+                                     Foreground="LightGreen" 
+                                     FontFamily="Consolas"
+                                     Margin="10"
+                                     MinHeight="300"/>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Presets Tab -->
+            <TabItem Header="📋 Presets">
+                <Grid ColumnDefinitions="*,*" Margin="10" ColumnSpacing="15">
+                    
+                    <!-- Available Presets -->
+                    <Border Grid.Column="0" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="10">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Available Presets" FontWeight="Bold" FontSize="16"/>
+                            <ListBox ItemsSource="{Binding Presets}" 
+                                     SelectedItem="{Binding SelectedPreset}"
+                                     Height="400">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Description}" FontSize="12" Foreground="Gray"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <Button Content="Run Selected Preset" 
+                                    Command="{Binding RunPresetCommand}"
+                                    IsEnabled="{Binding CanRunPreset}"
+                                    Background="Purple" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Preset Details -->
+                    <Border Grid.Column="1" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="10">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Preset Details" FontWeight="Bold" FontSize="16"/>
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="Name:"/>
+                                <TextBlock Text="{Binding SelectedPreset.Name}" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="Description:"/>
+                                <TextBlock Text="{Binding SelectedPreset.Description}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="Category:"/>
+                                <TextBlock Text="{Binding SelectedPreset.Category}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Remote/Config Tab -->
+            <TabItem Header="🌐 Remote">
+                <Grid ColumnDefinitions="*,*" Margin="10" ColumnSpacing="15">
+                    
+                    <!-- Server Configuration -->
+                    <Border Grid.Column="0" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="10">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Remote Server Configuration" FontWeight="Bold" FontSize="16"/>
+                            
+                            <!-- Server Details Form -->
+                            <StackPanel Spacing="8">
+                                <StackPanel>
+                                    <TextBlock Text="Server Name:" FontWeight="SemiBold"/>
+                                    <TextBox Text="{Binding NewServerName}" Watermark="e.g., Production Server"/>
+                                </StackPanel>
+                                
+                                <StackPanel>
+                                    <TextBlock Text="Host:" FontWeight="SemiBold"/>
+                                    <TextBox Text="{Binding NewServerHost}" Watermark="e.g., 192.168.1.100"/>
+                                </StackPanel>
+                                
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Port:" FontWeight="SemiBold"/>
+                                        <TextBox Text="{Binding NewServerPort}" Watermark="22"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Username:" FontWeight="SemiBold"/>
+                                        <TextBox Text="{Binding NewServerUsername}" Watermark="username"/>
+                                    </StackPanel>
+                                </Grid>
+                                
+                                <StackPanel>
+                                    <TextBlock Text="SSH Key Path:" FontWeight="SemiBold"/>
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBox Grid.Column="0" Text="{Binding NewServerKeyPath}" 
+                                                 Watermark="Path to SSH private key" Margin="0,0,5,0"/>
+                                        <Button Grid.Column="1" Content="Browse..." Command="{Binding SelectKeyFileCommand}"/>
+                                    </Grid>
+                                </StackPanel>
+                                
+                                <StackPanel>
+                                    <TextBlock Text="Log Paths (one per line):" FontWeight="SemiBold"/>
+                                    <TextBox Text="{Binding NewServerLogPaths}" 
+                                             Height="80" AcceptsReturn="True" TextWrapping="Wrap"
+                                             Watermark="/var/log/nginx/access.log&#x0A;/var/log/apache2/access.log"/>
+                                </StackPanel>
+                                
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <Button Grid.Column="0" Content="Test Connection" 
+                                            Command="{Binding TestServerConnectionCommand}"
+                                            Background="Orange" Foreground="White"/>
+                                    <Button Grid.Column="1" Content="Add Server" 
+                                            Command="{Binding AddServerCommand}"
+                                            Background="Green" Foreground="White"/>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Server Management -->
+                    <Border Grid.Column="1" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5" Padding="10">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Configured Servers" FontWeight="Bold" FontSize="16"/>
+                            
+                            <!-- Server List -->
+                            <ListBox ItemsSource="{Binding RemoteServers}" 
+                                     SelectedItem="{Binding SelectedRemoteServer}"
+                                     Height="200">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Host}" FontSize="12" Foreground="Gray"/>
+                                            <TextBlock Text="{Binding Username}@{Binding Host}:{Binding Port}" 
+                                                       FontSize="10" Foreground="DarkGray"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            
+                            <!-- Server Actions -->
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="5">
+                                <Button Grid.Column="0" Content="Edit" 
+                                        Command="{Binding EditServerCommand}"
+                                        IsEnabled="{Binding SelectedRemoteServer}"
+                                        Background="Blue" Foreground="White"/>
+                                <Button Grid.Column="1" Content="Delete" 
+                                        Command="{Binding DeleteServerCommand}"
+                                        IsEnabled="{Binding SelectedRemoteServer}"
+                                        Background="Red" Foreground="White"/>
+                                <Button Grid.Column="2" Content="Download" 
+                                        Command="{Binding DownloadLogsCommand}"
+                                        IsEnabled="{Binding SelectedRemoteServer}"
+                                        Background="Purple" Foreground="White"/>
+                            </Grid>
+                            
+                            <!-- Download Options -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="Download Options:" FontWeight="SemiBold"/>
+                                <CheckBox Content="Download and analyze immediately" IsChecked="{Binding DownloadAndAnalyze}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Max files:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <TextBox Text="{Binding MaxDownloadFiles}" Width="60"/>
+                                </StackPanel>
+                            </StackPanel>
+                            
+                            <!-- Modern Download Status -->
+                            <Border Classes="card" MaxHeight="140">
+                                <StackPanel Spacing="12">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" 
+                                          IsVisible="{Binding IsDownloading}">
+                                        <controls:LoadingSpinner Grid.Column="0" Width="16" Height="16"/>
+                                        <TextBlock Grid.Column="1" Text="Downloading logs..." 
+                                                   Classes="caption" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <ScrollViewer MaxHeight="100">
+                                        <TextBox Text="{Binding RemoteOperationLog}" 
+                                                 IsReadOnly="True" 
+                                                 Background="Transparent"
+                                                 BorderThickness="0"
+                                                 FontFamily="Consolas"
+                                                 FontSize="11"
+                                                 TextWrapping="Wrap"/>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+        
+        <!-- Modern Status Bar -->
+        <Border Grid.Row="3" Background="{DynamicResource SurfaceBrush}" 
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" 
+                Padding="16,8">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="💡" FontSize="14" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding StatusText}" Classes="body" VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="0,0,16,0">
+                    <TextBlock Text="🟢" FontSize="12" VerticalAlignment="Center" 
+                               IsVisible="{Binding IsConnected}"/>
+                    <TextBlock Text="🔴" FontSize="12" VerticalAlignment="Center" 
+                               IsVisible="{Binding !IsConnected}"/>
+                    <TextBlock Text="{Binding ConnectionStatus}" Classes="caption" VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <Button Grid.Column="2" Content="🔌 Connect" Classes="secondary"
+                        Command="{Binding ConnectCommand}" 
+                        IsVisible="{Binding !IsConnected}"/>
+                <Button Grid.Column="2" Content="⚡ Connected" Classes="success"
+                        Command="{Binding DisconnectCommand}" 
+                        IsVisible="{Binding IsConnected}"/>
+            </Grid>
+        </Border>
+        
+    </Grid>
+</Window>

@@ -1,0 +1,8 @@
+192.168.1.100 - - [27/Aug/2025:14:10:45 +0000] "GET /index.html HTTP/1.1" 200 2851 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+192.168.1.101 - - [27/Aug/2025:14:11:12 +0000] "GET /api/users HTTP/1.1" 200 1247 "-" "curl/7.68.0"
+10.0.0.5 - - [27/Aug/2025:14:11:45 +0000] "POST /login HTTP/1.1" 401 0 "-" "Mozilla/5.0 (compatible; scanner)"
+192.168.1.100 - - [27/Aug/2025:14:12:10 +0000] "GET /admin/config.php HTTP/1.1" 404 153 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+203.0.113.42 - - [27/Aug/2025:14:13:01 +0000] "GET /wp-admin/ HTTP/1.1" 404 153 "-" "sqlmap/1.0"
+192.168.1.102 - - [27/Aug/2025:14:13:30 +0000] "GET /images/logo.png HTTP/1.1" 200 15847 "http://example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
+10.0.0.5 - - [27/Aug/2025:14:14:15 +0000] "GET /../../etc/passwd HTTP/1.1" 400 0 "-" "Nikto/2.1.6"
+192.168.1.103 - - [27/Aug/2025:14:15:22 +0000] "GET /api/data HTTP/1.1" 500 1024 "-" "PostmanRuntime/7.26.8"

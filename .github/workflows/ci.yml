@@ -1,0 +1,118 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: Restore dependencies
+      run: dotnet restore SmartLogAnalyserAvalonia/SmartLogAnalyserAvalonia.csproj
+    
+    - name: Build
+      run: dotnet build SmartLogAnalyserAvalonia/SmartLogAnalyserAvalonia.csproj --no-restore --configuration Release
+    
+    - name: Test
+      run: dotnet test SmartLogAnalyserAvalonia/SmartLogAnalyserAvalonia.csproj --no-build --configuration Release --verbosity normal
+    
+    # Linux specific - check for runtime dependencies
+    - name: Check Linux Dependencies
+      if: runner.os == 'Linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libx11-dev libice-dev libsm-dev libfontconfig1-dev
+    
+    # Publish artifacts for release
+    - name: Publish Linux x64
+      if: runner.os == 'Linux'
+      run: dotnet publish SmartLogAnalyserAvalonia/SmartLogAnalyserAvalonia.csproj -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true -o ./artifacts/linux-x64
+    
+    - name: Publish Windows x64
+      if: runner.os == 'Windows'
+      run: dotnet publish SmartLogAnalyserAvalonia/SmartLogAnalyserAvalonia.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o ./artifacts/win-x64
+    
+    - name: Publish macOS x64
+      if: runner.os == 'macOS'
+      run: dotnet publish SmartLogAnalyserAvalonia/SmartLogAnalyserAvalonia.csproj -c Release -r osx-x64 --self-contained -p:PublishSingleFile=true -o ./artifacts/osx-x64
+    
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: smart-log-analyser-${{ matrix.os }}
+        path: ./artifacts/
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Download all artifacts
+      uses: actions/download-artifact@v4
+      with:
+        path: ./artifacts
+    
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: v${{ github.run_number }}
+        release_name: Smart Log Analyser GUI v${{ github.run_number }}
+        draft: false
+        prerelease: false
+        body: |
+          ## Changes in this Release
+          
+          * Automated release from commit ${{ github.sha }}
+          * Cross-platform builds for Windows, macOS, and Linux
+          
+          ## Downloads
+          
+          Choose the appropriate build for your platform:
+          - **Windows**: `SmartLogAnalyser-win-x64.exe`
+          - **macOS**: `SmartLogAnalyser-osx-x64`
+          - **Linux**: `SmartLogAnalyser-linux-x64`
+          
+          ## Installation
+          
+          1. Download the appropriate binary for your platform
+          2. Make it executable (Linux/macOS): `chmod +x SmartLogAnalyser-*`
+          3. Run the application
+          
+          For more details, see the [README](https://github.com/dev-alt/SmartLogAnalyserAvalonia/blob/main/README.md).
+    
+    - name: Upload Release Assets
+      run: |
+        for file in ./artifacts/*/; do
+          platform=$(basename "$file")
+          if [ -d "$file" ]; then
+            cd "$file"
+            for binary in *; do
+              if [ -f "$binary" ]; then
+                gh release upload v${{ github.run_number }} "$binary" --repo ${{ github.repository }}
+              fi
+            done
+            cd - > /dev/null
+          fi
+        done
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

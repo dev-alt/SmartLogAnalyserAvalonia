@@ -1,0 +1,103 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SmartLogAnalyserAvalonia.Controls"
+        xmlns:converters="using:SmartLogAnalyserAvalonia.Converters"
+        x:Class="SmartLogAnalyserAvalonia.Views.ExportDialog"
+        Title="Export Analysis Results"
+        Width="500" Height="400"
+        MinWidth="450" MinHeight="350"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BackgroundBrush}"
+        SystemDecorations="Full">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="24">
+        
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Spacing="8" Margin="0,0,0,24">
+            <TextBlock Text="📤 Export Analysis Results" Classes="title"/>
+            <TextBlock Text="Choose your preferred export format and options" Classes="body" 
+                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+        </StackPanel>
+        
+        <!-- Export Options -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="16">
+                
+                <!-- Format Selection -->
+                <Border Classes="card">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="📋 Export Format" Classes="heading"/>
+                        
+                        <StackPanel Spacing="8">
+                            <RadioButton Content="JSON - Structured data format" IsChecked="{Binding SelectedFormat, Converter={x:Static converters:EnumToBooleanConverter.Instance}, ConverterParameter=Json}" GroupName="ExportFormat"/>
+                            <RadioButton Content="CSV - Spreadsheet compatible" IsChecked="{Binding SelectedFormat, Converter={x:Static converters:EnumToBooleanConverter.Instance}, ConverterParameter=Csv}" GroupName="ExportFormat"/>
+                            <RadioButton Content="HTML - Interactive web report" IsChecked="{Binding SelectedFormat, Converter={x:Static converters:EnumToBooleanConverter.Instance}, ConverterParameter=Html}" GroupName="ExportFormat"/>
+                            <RadioButton Content="Markdown - Documentation format" IsChecked="{Binding SelectedFormat, Converter={x:Static converters:EnumToBooleanConverter.Instance}, ConverterParameter=Markdown}" GroupName="ExportFormat"/>
+                            <RadioButton Content="PDF - Printable report" IsChecked="{Binding SelectedFormat, Converter={x:Static converters:EnumToBooleanConverter.Instance}, ConverterParameter=Pdf}" GroupName="ExportFormat"/>
+                            <RadioButton Content="Excel - Advanced spreadsheet" IsChecked="{Binding SelectedFormat, Converter={x:Static converters:EnumToBooleanConverter.Instance}, ConverterParameter=Excel}" GroupName="ExportFormat"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Export Options -->
+                <Border Classes="card">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="⚙️ Export Options" Classes="heading"/>
+                        
+                        <StackPanel Spacing="8">
+                            <CheckBox Content="Include detailed log entries" IsChecked="{Binding IncludeLogEntries}"/>
+                            <CheckBox Content="Include security analysis" IsChecked="{Binding IncludeSecurityAnalysis}"/>
+                            <CheckBox Content="Include performance metrics" IsChecked="{Binding IncludePerformanceMetrics}"/>
+                            <CheckBox Content="Include charts and visualizations" IsChecked="{Binding IncludeVisualizations}"/>
+                            <CheckBox Content="Compress large exports (ZIP)" IsChecked="{Binding CompressOutput}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                
+                <!-- File Path Selection -->
+                <Border Classes="card">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="💾 Save Location" Classes="heading"/>
+                        
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <TextBox Grid.Column="0" Text="{Binding OutputPath}" 
+                                     Watermark="Choose output file location..." IsReadOnly="True"/>
+                            <Button Grid.Column="1" Content="Browse..." Command="{Binding BrowseCommand}"/>
+                        </Grid>
+                        
+                        <TextBlock Text="{Binding FileInfo}" Classes="caption" 
+                                   Foreground="{DynamicResource TextMutedBrush}" 
+                                   IsVisible="{Binding HasOutputPath}"/>
+                    </StackPanel>
+                </Border>
+                
+            </StackPanel>
+        </ScrollViewer>
+        
+        <!-- Progress Bar -->
+        <Border Grid.Row="2" Classes="card" Margin="0,16,0,0" IsVisible="{Binding IsExporting}">
+            <StackPanel Spacing="12">
+                <Grid ColumnDefinitions="Auto,*">
+                    <controls:LoadingSpinner Grid.Column="0" Width="16" Height="16" Margin="0,0,12,0"/>
+                    <TextBlock Grid.Column="1" Text="{Binding ProgressText}" Classes="body" VerticalAlignment="Center"/>
+                </Grid>
+                <ProgressBar Classes="modern" Value="{Binding Progress}" Maximum="100" Height="6"/>
+            </StackPanel>
+        </Border>
+        
+        <!-- Action Buttons -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12" Margin="0,24,0,0">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock Text="💡" FontSize="14"/>
+                <TextBlock Text="{Binding StatusMessage}" Classes="caption" VerticalAlignment="Center"/>
+            </StackPanel>
+            
+            <Button Grid.Column="1" Content="Cancel" Classes="secondary" 
+                    Command="{Binding CancelCommand}" IsEnabled="{Binding !IsExporting}"/>
+            <Button Grid.Column="2" Content="Export" Classes="primary" 
+                    Command="{Binding ExportCommand}" IsEnabled="{Binding CanExport}"/>
+        </Grid>
+        
+    </Grid>
+
+</Window>

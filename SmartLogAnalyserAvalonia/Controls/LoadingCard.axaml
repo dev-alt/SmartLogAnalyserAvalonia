@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:SmartLogAnalyserAvalonia.Controls"
+             x:Class="SmartLogAnalyserAvalonia.Controls.LoadingCard">
+  
+  <Border Classes="card" MinHeight="120" Background="{DynamicResource SurfaceBrush}">
+    <Grid RowDefinitions="*,Auto,*" ColumnDefinitions="*,Auto,*">
+      
+      <!-- Loading Spinner -->
+      <controls:LoadingSpinner Grid.Row="1" Grid.Column="1" 
+                               HorizontalAlignment="Center" 
+                               VerticalAlignment="Center"
+                               Width="32" Height="32"/>
+      
+      <!-- Loading Text -->
+      <StackPanel Grid.Row="2" Grid.Column="1" 
+                  HorizontalAlignment="Center" 
+                  Margin="0,16,0,0"
+                  Spacing="8">
+        <TextBlock Text="{Binding LoadingText, FallbackValue='Loading...'}" 
+                   Classes="body" 
+                   HorizontalAlignment="Center"
+                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+        
+        <!-- Progress Bar (optional) -->
+        <ProgressBar Width="200" Height="4" 
+                     IsIndeterminate="{Binding IsIndeterminate, FallbackValue=True}"
+                     Value="{Binding Progress, FallbackValue=0}"
+                     Maximum="100"
+                     Background="{DynamicResource BorderBrush}"
+                     Foreground="{DynamicResource PrimaryBrush}"
+                     CornerRadius="2"/>
+      </StackPanel>
+      
+    </Grid>
+  </Border>
+  
+</UserControl>

@@ -1,0 +1,333 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  
+  <!-- Modern Color Palette -->
+  <Styles.Resources>
+    <!-- Light Theme Colors -->
+    <SolidColorBrush x:Key="PrimaryBrush">#2563EB</SolidColorBrush>
+    <SolidColorBrush x:Key="PrimaryHoverBrush">#1D4ED8</SolidColorBrush>
+    <SolidColorBrush x:Key="SecondaryBrush">#64748B</SolidColorBrush>
+    <SolidColorBrush x:Key="AccentBrush">#10B981</SolidColorBrush>
+    <SolidColorBrush x:Key="SuccessBrush">#22C55E</SolidColorBrush>
+    <SolidColorBrush x:Key="WarningBrush">#F59E0B</SolidColorBrush>
+    <SolidColorBrush x:Key="ErrorBrush">#EF4444</SolidColorBrush>
+    <SolidColorBrush x:Key="InfoBrush">#3B82F6</SolidColorBrush>
+    
+    <!-- Surface Colors -->
+    <SolidColorBrush x:Key="BackgroundBrush">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="SurfaceBrush">#F8FAFC</SolidColorBrush>
+    <SolidColorBrush x:Key="CardBrush">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="BorderBrush">#E2E8F0</SolidColorBrush>
+    <SolidColorBrush x:Key="DividerBrush">#CBD5E1</SolidColorBrush>
+    
+    <!-- Text Colors -->
+    <SolidColorBrush x:Key="TextPrimaryBrush">#0F172A</SolidColorBrush>
+    <SolidColorBrush x:Key="TextSecondaryBrush">#64748B</SolidColorBrush>
+    <SolidColorBrush x:Key="TextMutedBrush">#94A3B8</SolidColorBrush>
+    <SolidColorBrush x:Key="TextOnPrimaryBrush">#FFFFFF</SolidColorBrush>
+    
+    <!-- Shadow Colors -->
+    <SolidColorBrush x:Key="ShadowBrush">#00000010</SolidColorBrush>
+    <SolidColorBrush x:Key="ShadowMediumBrush">#00000020</SolidColorBrush>
+    
+    <!-- Loading Colors -->
+    <SolidColorBrush x:Key="LoadingBrush">#E2E8F0</SolidColorBrush>
+    <SolidColorBrush x:Key="LoadingTextBrush">#94A3B8</SolidColorBrush>
+  </Styles.Resources>
+
+  <!-- Modern Button Styles -->
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextOnPrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Padding" Value="16,10"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Border"
+                Background="{TemplateBinding Background}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}">
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  
+  <Style Selector="Button.primary:pointerover /template/ Border#PART_Border">
+    <Setter Property="Background" Value="{DynamicResource PrimaryHoverBrush}"/>
+  </Style>
+  
+  <Style Selector="Button.primary:pressed /template/ Border#PART_Border">
+    <Setter Property="RenderTransform" Value="scale(0.98)"/>
+  </Style>
+
+  <!-- Secondary Button Style -->
+  <Style Selector="Button.secondary">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Padding" Value="16,10"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  
+  <Style Selector="Button.secondary:pointerover">
+    <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextOnPrimaryBrush}"/>
+  </Style>
+
+  <!-- Success Button Style -->
+  <Style Selector="Button.success">
+    <Setter Property="Background" Value="{DynamicResource SuccessBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextOnPrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Padding" Value="16,10"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+
+  <!-- Warning Button Style -->
+  <Style Selector="Button.warning">
+    <Setter Property="Background" Value="{DynamicResource WarningBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextOnPrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Padding" Value="16,10"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+
+  <!-- Card Style -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="Padding" Value="20"/>
+    <Setter Property="Effect">
+      <DropShadowEffect Color="#00000010" OffsetX="0" OffsetY="2" BlurRadius="8"/>
+    </Setter>
+  </Style>
+
+  <!-- Modern TextBox Style -->
+  <Style Selector="TextBox.modern">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Padding" Value="12,10"/>
+    <Setter Property="FontSize" Value="14"/>
+  </Style>
+  
+  <Style Selector="TextBox.modern:focus">
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+
+  <!-- Metric Card Style -->
+  <Style Selector="Border.metric-card">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="16"/>
+    <Setter Property="Padding" Value="24"/>
+    <Setter Property="Effect">
+      <DropShadowEffect Color="#00000015" OffsetX="0" OffsetY="4" BlurRadius="12"/>
+    </Setter>
+  </Style>
+
+  <!-- Tab Item Style -->
+  <Style Selector="TabItem">
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Padding" Value="20,12"/>
+  </Style>
+  
+  <Style Selector="TabItem:selected">
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+  </Style>
+
+  <!-- Modern Typography -->
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="32"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+  </Style>
+  
+  <Style Selector="TextBlock.subtitle">
+    <Setter Property="FontSize" Value="24"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+  </Style>
+  
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="20"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+  </Style>
+  
+  <Style Selector="TextBlock.body">
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+    <Setter Property="LineHeight" Value="20"/>
+  </Style>
+  
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+  </Style>
+  
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
+  </Style>
+
+  <!-- Metric Number Style -->
+  <Style Selector="TextBlock.metric-number">
+    <Setter Property="FontSize" Value="48"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+  </Style>
+  
+  <Style Selector="TextBlock.metric-number.success">
+    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+  </Style>
+  
+  <Style Selector="TextBlock.metric-number.warning">
+    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+  </Style>
+  
+  <Style Selector="TextBlock.metric-number.error">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}"/>
+  </Style>
+  
+  <Style Selector="TextBlock.metric-number.info">
+    <Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/>
+  </Style>
+
+  <!-- Loading Button Styles -->
+  <Style Selector="Button.loading">
+    <Setter Property="Background" Value="{DynamicResource LoadingBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource LoadingTextBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Padding" Value="16,10"/>
+    <Setter Property="IsEnabled" Value="False"/>
+  </Style>
+
+  <!-- Loading Card Animation -->
+  <Style Selector="Border.loading-card">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="Padding" Value="24"/>
+    <Setter Property="Margin" Value="0,8"/>
+  </Style>
+
+  <!-- Skeleton Loading Animation -->
+  <Style Selector="Border.skeleton">
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#F1F5F9"/>
+        <GradientStop Offset="0.5" Color="#E2E8F0"/>
+        <GradientStop Offset="1" Color="#F1F5F9"/>
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="Height" Value="20"/>
+    <Style.Animations>
+      <Animation Duration="0:0:1.5" IterationCount="INFINITE" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0.6"/>
+        </KeyFrame>
+        <KeyFrame Cue="50%">
+          <Setter Property="Opacity" Value="1"/>
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="0.6"/>
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- Professional ProgressBar -->
+  <Style Selector="ProgressBar.modern">
+    <Setter Property="Height" Value="6"/>
+    <Setter Property="CornerRadius" Value="3"/>
+    <Setter Property="Background" Value="{DynamicResource BorderBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+
+  <!-- Advanced Filter Styles -->
+  <Style Selector="Border.filter-section">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="6"/>
+    <Setter Property="Padding" Value="12"/>
+  </Style>
+
+  <Style Selector="TextBlock.filter-heading">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+  </Style>
+
+  <Style Selector="Button.filter-quick">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="Padding" Value="8,4"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+
+  <Style Selector="Button.filter-quick:pointerover">
+    <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextOnPrimaryBrush}"/>
+  </Style>
+
+  <Style Selector="Border.active-filters">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+    <Setter Property="CornerRadius" Value="6"/>
+    <Setter Property="Padding" Value="12"/>
+    <Setter Property="Opacity" Value="0.1"/>
+  </Style>
+
+  <Style Selector="Border.filter-tag">
+    <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="Padding" Value="8,4"/>
+  </Style>
+
+  <Style Selector="Button.filter-remove">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextOnPrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="50"/>
+    <Setter Property="Width" Value="18"/>
+    <Setter Property="Height" Value="18"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+
+</Styles>
