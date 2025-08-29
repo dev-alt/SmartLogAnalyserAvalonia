@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:SmartLogAnalyserAvalonia.Controls"
+        xmlns:views="using:SmartLogAnalyserAvalonia.Views"
         x:Class="SmartLogAnalyserAvalonia.MainWindow"
         Title="Smart Log Analyser Dashboard"
         Width="1200" Height="800"
@@ -290,6 +291,18 @@
 
                     </StackPanel>
                 </ScrollViewer>
+            </TabItem>
+
+            <!-- Live Monitoring Tab -->
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="🔴" VerticalAlignment="Center"/>
+                        <TextBlock Text="Live Monitoring" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <views:LiveMonitoringTab DataContext="{Binding LiveMonitoringViewModel}" 
+                                         Margin="10"/>
             </TabItem>
 
             <!-- Analysis Tab -->

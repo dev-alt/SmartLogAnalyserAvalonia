@@ -1,0 +1,278 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/1999/xaml"
+             xmlns:controls="using:SmartLogAnalyserAvalonia.Controls"
+             x:Class="SmartLogAnalyserAvalonia.Views.LiveMonitoringTab">
+
+  <UserControl.Styles>
+    <Style Selector="Button.monitor-action">
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+    
+    <Style Selector="Button.start-monitoring">
+      <Setter Property="Background" Value="{DynamicResource SuccessBrush}"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <Style Selector="Button.stop-monitoring">
+      <Setter Property="Background" Value="{DynamicResource DangerBrush}"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <Style Selector="TextBlock.status-active">
+      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    
+    <Style Selector="TextBlock.status-inactive">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+    </Style>
+    
+    <Style Selector="ListBox.log-entries">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="8"/>
+    </Style>
+    
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="8,4"/>
+      <Setter Property="Margin" Value="0,1"/>
+      <Setter Property="CornerRadius" Value="4"/>
+    </Style>
+    
+    <Style Selector="ListBoxItem:pointerover">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}"/>
+    </Style>
+    
+    <Style Selector="TextBlock.log-timestamp">
+      <Setter Property="FontFamily" Value="Consolas, 'Courier New', monospace"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+    </Style>
+    
+    <Style Selector="TextBlock.log-status">
+      <Setter Property="FontFamily" Value="Consolas, 'Courier New', monospace"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Padding" Value="4,2"/>
+    </Style>
+    
+    <Style Selector="TextBlock.log-status.status-2xx">
+      <Setter Property="Background" Value="#22C55E"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <Style Selector="TextBlock.log-status.status-3xx">
+      <Setter Property="Background" Value="#F59E0B"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <Style Selector="TextBlock.log-status.status-4xx">
+      <Setter Property="Background" Value="#EF4444"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <Style Selector="TextBlock.log-status.status-5xx">
+      <Setter Property="Background" Value="#DC2626"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <Style Selector="TextBlock.log-method">
+      <Setter Property="FontFamily" Value="Consolas, 'Courier New', monospace"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,*">
+    
+    <!-- Header Section -->
+    <StackPanel Grid.Row="0" Orientation="Vertical" Margin="0,0,0,16">
+      <TextBlock Text="🔴 Live Log Monitoring" 
+                 FontSize="20" 
+                 FontWeight="Bold" 
+                 Margin="0,0,0,8"/>
+      
+      <TextBlock Text="Monitor log files in real-time with live updates and filtering" 
+                 Foreground="{DynamicResource TextSecondaryBrush}" 
+                 FontSize="14"/>
+    </StackPanel>
+
+    <!-- Control Panel -->
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+      
+      <!-- Status and Controls -->
+      <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock Text="Status:" Margin="0,0,8,0" VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding StatusText}" 
+                   Classes="status-inactive"
+                   VerticalAlignment="Center" 
+                   Margin="0,0,16,0"/>
+        
+        <TextBlock Text="{Binding MonitoredFilesText}" 
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   VerticalAlignment="Center" 
+                   Margin="0,0,16,0"/>
+                   
+        <TextBlock Text="{Binding TotalEntriesText}" 
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   VerticalAlignment="Center"/>
+      </StackPanel>
+
+      <!-- Action Buttons -->
+      <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button Content="📁 Add Files" 
+                Command="{Binding AddFilesCommand}"
+                Classes="monitor-action"
+                ToolTip.Tip="Add log files to monitor"/>
+                
+        <Button Content="▶️ Start" 
+                Command="{Binding StartMonitoringCommand}"
+                Classes="monitor-action start-monitoring"
+                IsVisible="{Binding !IsMonitoring}"
+                ToolTip.Tip="Start monitoring selected files"/>
+                
+        <Button Content="⏹️ Stop" 
+                Command="{Binding StopMonitoringCommand}"
+                Classes="monitor-action stop-monitoring"
+                IsVisible="{Binding IsMonitoring}"
+                ToolTip.Tip="Stop monitoring all files"/>
+                
+        <Button Content="🗑️ Clear" 
+                Command="{Binding ClearEntriesCommand}"
+                Classes="monitor-action"
+                ToolTip.Tip="Clear all log entries"/>
+                
+        <Button Content="🔽 Export" 
+                Command="{Binding ExportLiveDataCommand}"
+                Classes="monitor-action"
+                ToolTip.Tip="Export live log data"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- Live Log Entries -->
+    <Grid Grid.Row="2" RowDefinitions="Auto,*">
+      
+      <!-- Quick Filters -->
+      <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+        <TextBlock Text="Quick Filters:" 
+                   VerticalAlignment="Center" 
+                   Margin="0,0,12,0"/>
+                   
+        <ToggleButton Content="2xx" 
+                      IsChecked="{Binding Show2xxStatus}"
+                      Classes="filter-toggle success"
+                      Margin="0,0,4,0"/>
+                      
+        <ToggleButton Content="3xx" 
+                      IsChecked="{Binding Show3xxStatus}"
+                      Classes="filter-toggle warning"
+                      Margin="0,0,4,0"/>
+                      
+        <ToggleButton Content="4xx" 
+                      IsChecked="{Binding Show4xxStatus}"
+                      Classes="filter-toggle error"
+                      Margin="0,0,4,0"/>
+                      
+        <ToggleButton Content="5xx" 
+                      IsChecked="{Binding Show5xxStatus}"
+                      Classes="filter-toggle danger"
+                      Margin="0,0,12,0"/>
+                      
+        <CheckBox Content="Auto-scroll" 
+                  IsChecked="{Binding AutoScroll}"
+                  VerticalAlignment="Center"
+                  Margin="0,0,12,0"/>
+                  
+        <TextBlock Text="Max entries:" 
+                   VerticalAlignment="Center" 
+                   Margin="0,0,4,0"/>
+                   
+        <NumericUpDown Value="{Binding MaxEntries}" 
+                       Minimum="100" 
+                       Maximum="10000" 
+                       Increment="100"
+                       Width="100"
+                       VerticalAlignment="Center"/>
+      </StackPanel>
+
+      <!-- Log Entries List -->
+      <ScrollViewer Grid.Row="1" 
+                    Name="LogScrollViewer"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Auto">
+        
+        <ListBox ItemsSource="{Binding LiveLogEntries}"
+                 Classes="log-entries"
+                 SelectionMode="Single"
+                 SelectedItem="{Binding SelectedLogEntry}">
+          
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="0,2">
+                
+                <!-- Timestamp -->
+                <TextBlock Grid.Column="0" 
+                           Text="{Binding Timestamp, StringFormat='{}{0:HH:mm:ss.fff}'}" 
+                           Classes="log-timestamp"
+                           Width="80"
+                           Margin="0,0,8,0"/>
+                
+                <!-- Status Code -->
+                <TextBlock Grid.Column="1" 
+                           Text="{Binding StatusCode}" 
+                           Classes="log-status"
+                           Width="50"
+                           Margin="0,0,8,0"
+                           TextAlignment="Center"/>
+                
+                <!-- HTTP Method -->
+                <TextBlock Grid.Column="2" 
+                           Text="{Binding Method}" 
+                           Classes="log-method"
+                           Width="60"
+                           Margin="0,0,8,0"/>
+                
+                <!-- URL and IP -->
+                <StackPanel Grid.Column="3" Orientation="Vertical">
+                  <TextBlock Text="{Binding Url}" 
+                             FontFamily="Consolas, 'Courier New', monospace"
+                             FontSize="12"
+                             TextTrimming="CharacterEllipsis"/>
+                             
+                  <TextBlock Text="{Binding IpAddress}" 
+                             FontSize="10"
+                             Foreground="{DynamicResource TextSecondaryBrush}"
+                             FontFamily="Consolas, 'Courier New', monospace"/>
+                </StackPanel>
+                
+                <!-- Response Size -->
+                <TextBlock Grid.Column="4" 
+                           Text="{Binding ResponseSize, StringFormat='{}{0:N0} B'}" 
+                           FontSize="11"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="8,0,8,0"
+                           Width="80"
+                           TextAlignment="Right"/>
+                
+                <!-- Source File -->
+                <TextBlock Grid.Column="5" 
+                           Text="{Binding Source}" 
+                           FontSize="10"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Width="100"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip.Tip="{Binding Source}"/>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </ScrollViewer>
+    </Grid>
+
+  </Grid>
+</UserControl>

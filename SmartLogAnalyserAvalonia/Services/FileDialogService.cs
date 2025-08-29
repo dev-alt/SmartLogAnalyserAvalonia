@@ -75,4 +75,19 @@ public class FileDialogService : IFileDialogService
         var file = await _parentWindow.StorageProvider.SaveFilePickerAsync(options);
         return file?.Path.LocalPath;
     }
+
+    public async Task<List<string>?> OpenFilesAsync(string title, List<FilePickerFileType> fileTypes)
+    {
+        if (_parentWindow?.StorageProvider is null) return null;
+
+        var options = new FilePickerOpenOptions
+        {
+            Title = title,
+            AllowMultiple = true,
+            FileTypeFilter = fileTypes
+        };
+
+        var files = await _parentWindow.StorageProvider.OpenFilePickerAsync(options);
+        return files?.Select(f => f.Path.LocalPath).ToList();
+    }
 }

@@ -23,6 +23,7 @@ public partial class App : Application
         
         services.AddSingleton<ISmartLogAnalyserClient, SmartLogAnalyserClient>();
         services.AddSingleton<IExportService, SimpleExportService>();
+        services.AddSingleton<ILogMonitoringService, FileSystemLogMonitoringService>();
         
         _serviceProvider = services.BuildServiceProvider();
     }
@@ -35,7 +36,8 @@ public partial class App : Application
             var fileDialogService = new FileDialogService(mainWindow);
             var client = _serviceProvider!.GetRequiredService<ISmartLogAnalyserClient>();
             var exportService = _serviceProvider!.GetRequiredService<IExportService>();
-            var mainViewModel = new MainViewModel(client, fileDialogService, exportService);
+            var monitoringService = _serviceProvider!.GetRequiredService<ILogMonitoringService>();
+            var mainViewModel = new MainViewModel(client, fileDialogService, exportService, monitoringService);
             
             mainWindow.DataContext = mainViewModel;
             desktop.MainWindow = mainWindow;

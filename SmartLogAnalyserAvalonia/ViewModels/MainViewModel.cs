@@ -20,6 +20,7 @@ public class MainViewModel : ViewModelBase
     private readonly ISmartLogAnalyserClient _client;
     private readonly IFileDialogService _fileDialogService;
     private readonly IExportService _exportService;
+    private readonly ILogMonitoringService _monitoringService;
     private string _statusText = "Disconnected";
     private bool _isConnected;
     private bool _isAnalyzing;
@@ -69,17 +70,24 @@ public class MainViewModel : ViewModelBase
     public ObservableCollection<PresetInfo> Presets { get; }
     public ObservableCollection<QueryTemplate> QueryTemplates { get; }
     public ObservableCollection<RemoteServer> RemoteServers { get; }
+    
+    // Live monitoring view model
+    public LiveMonitoringViewModel LiveMonitoringViewModel { get; }
 
-    public MainViewModel(ISmartLogAnalyserClient client, IFileDialogService fileDialogService, IExportService exportService)
+    public MainViewModel(ISmartLogAnalyserClient client, IFileDialogService fileDialogService, IExportService exportService, ILogMonitoringService monitoringService)
     {
         _client = client;
         _fileDialogService = fileDialogService;
         _exportService = exportService;
+        _monitoringService = monitoringService;
         
         // Initialize collections
         Presets = new ObservableCollection<PresetInfo>();
         QueryTemplates = new ObservableCollection<QueryTemplate>();
         RemoteServers = new ObservableCollection<RemoteServer>();
+        
+        // Initialize live monitoring
+        LiveMonitoringViewModel = new LiveMonitoringViewModel(monitoringService, fileDialogService, exportService);
         
         // Initialize commands
         ConnectCommand = new AsyncRelayCommand(ConnectAsync);

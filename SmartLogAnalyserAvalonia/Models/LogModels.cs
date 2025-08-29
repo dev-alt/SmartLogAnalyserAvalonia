@@ -10,6 +10,35 @@ public class LogEntry
     public long Size { get; set; }
     public string UserAgent { get; set; } = string.Empty;
     public string Referer { get; set; } = string.Empty;
+    
+    // Additional properties for live monitoring compatibility
+    public string IpAddress 
+    { 
+        get => IP; 
+        set => IP = value; 
+    }
+    
+    public DateTime Timestamp 
+    { 
+        get => Time; 
+        set => Time = value; 
+    }
+    
+    public string Url 
+    { 
+        get => URL; 
+        set => URL = value; 
+    }
+    
+    public int ResponseSize 
+    { 
+        get => (int)Size; 
+        set => Size = value; 
+    }
+    
+    public string Protocol { get; set; } = "HTTP/1.1";
+    public string Source { get; set; } = string.Empty;
+    public string RawLine { get; set; } = string.Empty;
 }
 
 public class TimeRange
